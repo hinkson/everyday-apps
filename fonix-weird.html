@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="apple-itunes-app" content="app-id=6794929793">
+    <title>Can you sound it out? | Fonix</title>
+    <meta name="description" content="A friend spelled a word weird in Fonix. Say it out loud and see if you can hear it.">
+    <!-- Every link is personal and the puzzle lives in the #fragment, so there is
+         nothing here worth indexing. -->
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#2e65d9">
+    <!-- The preview Messages shows under a shared link. It cannot see the fragment,
+         so it is the same for everyone, and it never shows the puzzle. -->
+    <meta property="og:title" content="Can you sound it out?">
+    <meta property="og:description" content="A friend spelled a word weird in Fonix. Say it out loud and see if you can hear it.">
+    <meta property="og:image" content="https://hinkson.github.io/everyday-apps/assets/fonix-icon.png">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="assets/fonix-icon-180.png">
+    <link rel="apple-touch-icon" href="assets/fonix-icon-180.png">
+    <link rel="stylesheet" href="styles.css?v=4">
+    <style>
+      .weird-word { font-size: clamp(2rem, 10vw, 3rem); line-height: 1.1; margin: 6px 0 10px;
+                    letter-spacing: 0.02em; overflow-wrap: anywhere; font-weight: 800; }
+      .weird-chunks { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 18px; }
+      .weird-chunks span { border: 1px solid var(--accent); border-radius: 8px; padding: 2px 9px;
+                           font-weight: 700; color: var(--accent); }
+      .weird-hint { background: none; border: 0; color: var(--accent); font: inherit;
+                    font-weight: 600; cursor: pointer; padding: 6px; }
+    </style>
+  </head>
+  <body class="accent-fonix">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Everyday home"><span class="brand-mark">E</span><span>Everyday</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="fonix.html">Fonix</a>
+        <a href="fonix-support.html">Support</a>
+        <a href="fonix-privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <!--
+      Where every Spell It Weird link lands (Fonix 1.11):
+        https://hinkson.github.io/everyday-apps/fonix-weird.html#<code>
+
+      With Fonix installed, iOS opens the link straight in the app (a universal link:
+      hinkson.github.io/.well-known/apple-app-site-association claims this path). This
+      page is what a friend WITHOUT the app sees: the respelling and how to get Fonix.
+      It carries no word list, so it never knows the answer.
+
+      The code is decoded right here. The part after # never reaches a server. The
+      decoder mirrors Fonix/tools/spell_weird.py (`decode`), version 1, as bits:
+        version 4 | bank index 11 | chunk count 4 |
+        per chunk: (letters - 1) 2, then each letter 5 (a=0) | check 8 | zero pad to 6
+      check = low byte of FNV-1a 32 over "<index>:<chunks joined by '.'>".
+
+      RUDE mirrors RUDE_SUBSTRINGS (spell-rules.json "rude"), so a hand-made link
+      cannot put one on this page. validate_puzzles.py fails if the two differ.
+    -->
+    <main id="main" class="match-page">
+      <section class="match-card" id="puzzle" hidden>
+        <img src="assets/fonix-icon.png" alt="Fonix app icon">
+        <p class="from">A friend spelled a word weird</p>
+        <h1 class="weird-word" id="word" lang="en"></h1>
+        <p class="line">Say it out loud, exactly as it's spelled. Every chunk of letters makes a sound it makes in other words. Can you hear the real word?</p>
+        <button class="weird-hint" id="show-chunks" type="button">Show the chunks</button>
+        <div class="weird-chunks" id="chunks" hidden></div>
+      </section>
+
+      <section class="match-card" id="broken" hidden>
+        <img src="assets/fonix-icon.png" alt="Fonix app icon">
+        <h1 class="type">This link didn't come through whole</h1>
+        <p class="line">It may have been cut off when it was copied, or it's from a newer version of Fonix. Ask your friend to send it again.</p>
+      </section>
+
+      <section class="match-card" id="empty">
+        <img src="assets/fonix-icon.png" alt="Fonix app icon">
+        <h1 class="type">A Fonix puzzle opens here</h1>
+        <p class="line">When a friend spells a word weird in Fonix and sends it to you, this page shows their puzzle.</p>
+      </section>
+
+      <section class="match-steps" id="steps">
+        <h2 id="steps-title">Check your guess in Fonix</h2>
+        <div class="match-actions" id="open-wrap" hidden>
+          <a class="button button-primary" id="open-app" href="fonix://weird">Open in Fonix</a>
+          <span class="match-note" style="margin-top:0">Already have Fonix? This opens the puzzle in the app.</span>
+        </div>
+        <ol>
+          <li>Get Fonix on your iPhone or iPad. It's free.
+            <a class="button" href="https://apps.apple.com/app/id6794929793">Get Fonix</a></li>
+          <li>Come back and tap your friend's link again. It opens in Fonix, where you can type your guess, get a hint and see how the word breaks into its sounds.</li>
+          <li>Then spell one weird and send it back.</li>
+        </ol>
+        <p class="match-note">This page reads the link right here on your phone. Nothing in it is sent anywhere, and a Fonix link never holds the answer.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div><strong>Fonix</strong><p>The read-it-aloud word game. An Everyday app.</p></div>
+      <nav aria-label="Footer navigation">
+        <a href="fonix.html">Fonix</a>
+        <a href="fonix-support.html">Support</a>
+        <a href="fonix-privacy.html">Privacy</a>
+      </nav>
+    </footer>
+
+    <script>
+      // A second link opened in the same tab changes only the #fragment, which does not
+      // reload the page. Start over so it never shows the old puzzle.
+      window.addEventListener("hashchange", function () { location.reload(); });
+
+      (function () {
+        var RUDE = ["clit", "cock", "cunnt", "cunt", "dick", "dildo", "fag", "fuck", "fuk", "jizz", "klit", "kock", "kunnt", "kunt", "nigg", "phuck", "phuk", "piss", "shit", "shyt", "slut", "tits", "twat", "wank", "whore"];
+        var B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+        var MAX_LETTERS = 30;
+
+        function checkByte(index, chunks) {
+          var text = index + ":" + chunks.join(".");
+          var h = 0x811C9DC5;
+          for (var i = 0; i < text.length; i++) {
+            h = (h ^ text.charCodeAt(i)) >>> 0;
+            h = Math.imul(h, 0x01000193) >>> 0;
+          }
+          return h & 0xFF;
+        }
+
+        function decode(code) {
+          if (!code || code.length > 64) return null;
+          var bits = [];
+          for (var i = 0; i < code.length; i++) {
+            var v = B64.indexOf(code.charAt(i));
+            if (v < 0) return null;
+            for (var k = 5; k >= 0; k--) bits.push((v >> k) & 1);
+          }
+          var pos = 0;
+          function take(width) {
+            if (pos + width > bits.length) throw new Error("short");
+            var value = 0;
+            for (var k = 0; k < width; k++) value = value * 2 + bits[pos++];
+            return value;
+          }
+          try {
+            if (take(4) !== 1) return null;
+            var index = take(11);
+            var count = take(4);
+            if (count < 1) return null;
+            var chunks = [];
+            for (var c = 0; c < count; c++) {
+              var length = take(2) + 1, chunk = "";
+              for (var l = 0; l < length; l++) {
+                var letter = take(5);
+                if (letter > 25) return null;
+                chunk += String.fromCharCode(97 + letter);
+              }
+              chunks.push(chunk);
+            }
+            if (take(8) !== checkByte(index, chunks)) return null;
+          } catch (e) {
+            return null;
+          }
+          // Only the zero padding to a whole character may follow.
+          if (bits.length - pos >= 6) return null;
+          for (; pos < bits.length; pos++) if (bits[pos]) return null;
+          return { index: index, chunks: chunks };
+        }
+
+        var code = decodeURIComponent(location.hash.slice(1)).trim();
+        if (!code) return;
+        document.getElementById("empty").hidden = true;
+
+        var puzzle = decode(code);
+        var word = puzzle ? puzzle.chunks.join("") : "";
+        if (!puzzle || word.length > MAX_LETTERS ||
+            RUDE.some(function (r) { return word.indexOf(r) >= 0; })) {
+          document.getElementById("broken").hidden = false;
+          document.getElementById("steps-title").textContent = "Fonix, in the meantime";
+          return;
+        }
+
+        document.getElementById("word").textContent = word;
+        var chunks = document.getElementById("chunks");
+        puzzle.chunks.forEach(function (c) {
+          var span = document.createElement("span");
+          span.textContent = c;
+          chunks.append(span);
+        });
+        chunks.setAttribute("aria-label", "The chunks: " + puzzle.chunks.join(", "));
+        document.getElementById("show-chunks").addEventListener("click", function () {
+          chunks.hidden = false;
+          this.hidden = true;
+        });
+
+        document.getElementById("puzzle").hidden = false;
+        document.getElementById("open-app").href = "fonix://weird#" + code;
+        document.getElementById("open-wrap").hidden = false;
+        document.title = "Can you sound out “" + word + "”? | Fonix";
+      })();
+    </script>
+  </body>
+</html>
